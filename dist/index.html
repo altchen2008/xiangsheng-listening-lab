@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#292725">
+  <meta name="description" content="听一段相声，标出笑声，和 SenseVoice-Small 一起核对台词与字错率。">
+  <title>相声听力挑战 · 听觉实验室</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-stage="blind">
+  <a class="skip" href="#challenge">跳到挑战</a>
+  <header class="topbar"><div class="wrap bar-content">
+    <a class="brand" href="./" aria-label="听觉实验室首页"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>听觉实验室</a>
+    <nav aria-label="主导航"><a href="#challenge">听力挑战</a><a href="#materials">演示素材</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="poster" aria-labelledby="poster-title">
+      <div class="poster-copy">
+        <p class="kicker"><span class="line" aria-hidden="true"></span> SenseVoice-Small 语音识别实验</p>
+        <h1 id="poster-title">相声<span>听力挑战</span></h1>
+        <p class="poster-question">观众一笑，AI 还听得清包袱吗？</p>
+      </div>
+      <div class="poster-art" aria-hidden="true">
+        <div class="sun"></div><div class="curtain curtain-l"></div><div class="curtain curtain-r"></div>
+        <div class="mic mic-a"><i></i><b></b></div><div class="mic mic-b"><i></i><b></b></div><div class="stage-floor"></div>
+      </div>
+    </section>
+    <div class="flow" aria-label="挑战进度">
+      <button type="button" data-step="1" aria-current="step" class="is-active"><span>01</span>盲听标记</button>
+      <button type="button" data-step="2" disabled><span>02</span>模型揭晓</button>
+      <button type="button" data-step="3" disabled><span>03</span>成绩对照</button>
+    </div>
+    <section id="challenge" class="workspace" aria-labelledby="stage-title">
+      <div class="workspace-heading"><div><h2 id="stage-title">第一遍 · 盲听标记</h2>
+      <p id="stage-desc">先听声音。听到笑声时按下标记，也可以点片段补选或取消。</p></div>
+      <button type="button" id="restart" class="quiet">重新挑战</button></div>
+      <div class="main-grid">
+        <div id="player" class="deck">
+          <div class="deck-header"><div><p class="deck-label">挑战音轨</p><h3 id="audio-title">原创相声片段</h3></div><div class="record" aria-hidden="true"></div></div>
+          <audio id="audio" preload="metadata" src="./audio/challenge.wav"></audio>
+          <div class="rail"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="音频播放进度"></div>
+          <div class="timestamps"><span id="clock">00:00</span><span id="duration">--:--</span></div>
+          <div class="deck-controls"><button type="button" id="play" class="play" disabled><i aria-hidden="true"></i><span data-label>播放</span></button>
+            <button type="button" id="mark" class="mark" disabled><span class="mark-icon" aria-hidden="true">＋</span><span data-label>标记本段笑声</span></button></div>
+        </div>
+        <div class="segment-panel"><div class="segment-header"><h3 id="segment-title">片段标记</h3><span class="mark-counter">已标记 <b id="marks-count">0</b> 段</span></div>
+          <div id="segments" aria-labelledby="segment-title"></div>
+          <button id="primary" type="button" class="primary" disabled><span data-label>揭晓模型判断</span></button>
+        </div>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div id="review" hidden></div><div id="results" hidden></div>
+      <noscript>请启用 JavaScript 以使用音频标记和评分功能。</noscript>
+    </section>
+    <section id="materials" class="materials" aria-labelledby="materials-title">
+      <div class="materials-intro"><h2 id="materials-title">演示素材</h2><p>课堂放映与实验说明</p></div>
+      <div class="materials-links">
+        <a href="./media/challenge.mp4" target="_blank" rel="noopener"><strong>《智能闹钟》盲听视频</strong><span>本站配套 · 32 秒 · 无字幕，可投屏</span></a>
+        <a href="https://tv.cctv.com/2017/01/27/VIDEtcYpe7nrBtRPfWrakxVr170127.shtml" target="_blank" rel="noopener noreferrer"><strong>《新虎口遐想》</strong><span>央视春晚原片 · 姜昆、戴志诚</span></a>
+        <details><summary>挑战音轨与识别方法</summary><div class="notes"><p id="source-details">《智能闹钟》为原创对白，由普通话合成语音康康、慧慧演绎。部分台词叠加了 Soundeffects4You 录制并以 CC0 发布的观众笑声。分组依据是混音记录。</p>
+        <p>第二遍展示 SenseVoice-Small 在各段音频上的预计算输出。点高亮字会回放整句，便于听清前后文。</p>
+        <p>两组使用不同台词。成绩页还会将有笑声的四段与去掉笑声的同句录音比较。评分忽略标点和空格，保留原字形，因此“6”和“六”计作一个替换。</p>
+        <div class="raw-links"><a href="./reference.json" target="_blank" rel="noopener">素材与分段记录</a> · <a href="./predictions.json" target="_blank" rel="noopener">模型输出</a> · <a href="./audio/paired-clean.wav" target="_blank" rel="noopener">无笑声对照音轨</a> · <a href="./paired-control.json" target="_blank" rel="noopener">同句实验记录</a></div>
+        <a href="https://freesound.org/people/Soundeffects4You/sounds/231258/" target="_blank" rel="noopener">笑声原始录音</a> · <a href="https://github.com/FunAudioLLM/SenseVoice" target="_blank" rel="noopener">SenseVoice 项目</a></div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>听觉实验室</span><span>自动语音识别课程展示</span></footer>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./wave.js"></script>
+</body></html>

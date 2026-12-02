@@ -1,0 +1,112 @@
+{
+  "model": "SenseVoice-Small",
+  "modelSha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "runtimeVersion": "1.12.40",
+  "settings": {
+    "language": "zh",
+    "use_itn": true,
+    "num_threads": 2
+  },
+  "mixedAudio": "audio/challenge.wav",
+  "mixedAudioSha256": "4990e16f31d4cc4c41ab64a2f67874bd709e58ba102dd54b8614f12555133f36",
+  "cleanAudio": "audio/paired-clean.wav",
+  "cleanAudioSha256": "13172aa74d1abb9e23ef165569cd59271b938179c3c5d17f1fd2a337e280c2e1",
+  "segments": [
+    {
+      "id": "s3",
+      "reference": "早上六点，它问，您醒了吗？我说，还没有。",
+      "start": 6.0896875,
+      "end": 11.5243125,
+      "mixed": {
+        "id": "s3",
+        "text": "早上6点，他问您醒了吗？我说还没有。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。"
+      },
+      "clean": {
+        "id": "s3",
+        "text": "早上6点，他问您行了吗？我说还没有。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您行了吗？我说还没有。"
+      }
+    },
+    {
+      "id": "s4",
+      "reference": "都会抢答了，您这还睡着呢？",
+      "start": 11.5243125,
+      "end": 15.225,
+      "mixed": {
+        "id": "s4",
+        "text": "都会抢答了，这还睡着了。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。"
+      },
+      "clean": {
+        "id": "s4",
+        "text": "都会抢答了，您者还睡着呢。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，您者还睡着呢。"
+      }
+    },
+    {
+      "id": "s7",
+      "reference": "它给我留了张请假条，理由是，用户拒绝开机。",
+      "start": 21.0655625,
+      "end": 26.2888125,
+      "mixed": {
+        "id": "s7",
+        "text": "他给我留了张请假条，理由是用户拒绝开机。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+      },
+      "clean": {
+        "id": "s7",
+        "text": "他给我留了张请假条，理由是用户拒绝开机。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+      }
+    },
+    {
+      "id": "s8",
+      "reference": "嚯，下回您上班，让闹钟替您睡觉！",
+      "start": 26.2888125,
+      "end": 32.054,
+      "mixed": {
+        "id": "s8",
+        "text": "或下回您上班，让闹中出您睡觉。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。"
+      },
+      "clean": {
+        "id": "s8",
+        "text": "或下回您上班，让闹钟替您睡觉。",
+        "laughter": false,
+        "event": "<|Speech|>",
+        "emotion": "<|NEUTRAL|>",
+        "language": "<|zh|>",
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹钟替您睡觉。"
+      }
+    }
+  ]
+}

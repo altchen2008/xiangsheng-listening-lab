@@ -1,0 +1,6 @@
+.audio-work/
+.model-cache/
+.venv/
+__pycache__/
+node_modules/
+离线演示.html

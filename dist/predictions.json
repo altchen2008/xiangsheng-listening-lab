@@ -1,0 +1,87 @@
+{
+  "model": "SenseVoice-Small",
+  "source": "sherpa-onnx CPU · INT8 · 2024-07-17",
+  "modelUrl": "https://www.modelscope.cn/models/iic/SenseVoiceSmall",
+  "runtimeVersion": "1.12.40",
+  "modelSha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "audioSha256": "4990e16f31d4cc4c41ab64a2f67874bd709e58ba102dd54b8614f12555133f36",
+  "settings": {
+    "language": "zh",
+    "use_itn": true,
+    "num_threads": 2
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "text": "昨儿我买了个智能闹钟，专治赖床。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>昨儿我买了个智能闹钟，专治赖床。"
+    },
+    {
+      "id": "s2",
+      "text": "这我得学学，他怎么叫你呀？",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>这我得学学，他怎么叫你呀？"
+    },
+    {
+      "id": "s3",
+      "text": "早上6点，他问您醒了吗？我说还没有。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。"
+    },
+    {
+      "id": "s4",
+      "text": "都会抢答了，这还睡着了。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。"
+    },
+    {
+      "id": "s5",
+      "text": "第二天我学聪明了，他问什么我都不答。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>第二天我学聪明了，他问什么我都不答。"
+    },
+    {
+      "id": "s6",
+      "text": "那他总该把你叫醒了吧。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>那他总该把你叫醒了吧。"
+    },
+    {
+      "id": "s7",
+      "text": "他给我留了张请假条，理由是用户拒绝开机。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+    },
+    {
+      "id": "s8",
+      "text": "或下回您上班，让闹中出您睡觉。",
+      "laughter": false,
+      "event": "<|Speech|>",
+      "emotion": "<|NEUTRAL|>",
+      "language": "<|zh|>",
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。"
+    }
+  ]
+}
