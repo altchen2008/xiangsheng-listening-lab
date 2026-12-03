@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#292725">
-  <meta name="description" content="听一段相声，标出笑声，和 SenseVoice-Small 一起核对台词与字错率。">
+  <meta name="description" content="听一段相声，标出笑声，对照 YAMNet 笑声检测和 SenseVoice-Small 台词识别。">
   <title>相声听力挑战 · 听觉实验室</title>
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -17,7 +17,7 @@
   <main class="wrap">
     <section class="poster" aria-labelledby="poster-title">
       <div class="poster-copy">
-        <p class="kicker"><span class="line" aria-hidden="true"></span> SenseVoice-Small 语音识别实验</p>
+        <p class="kicker"><span class="line" aria-hidden="true"></span> SenseVoice-Small 转写 · YAMNet 检测笑声</p>
         <h1 id="poster-title">相声<span>听力挑战</span></h1>
         <p class="poster-question">观众一笑，AI 还听得清包袱吗？</p>
       </div>
@@ -59,10 +59,10 @@
         <a href="./media/challenge.mp4" target="_blank" rel="noopener"><strong>《智能闹钟》盲听视频</strong><span>本站配套 · 32 秒 · 无字幕，可投屏</span></a>
         <a href="https://tv.cctv.com/2017/01/27/VIDEtcYpe7nrBtRPfWrakxVr170127.shtml" target="_blank" rel="noopener noreferrer"><strong>《新虎口遐想》</strong><span>央视春晚原片 · 姜昆、戴志诚</span></a>
         <details><summary>挑战音轨与识别方法</summary><div class="notes"><p id="source-details">《智能闹钟》为原创对白，由普通话合成语音康康、慧慧演绎。部分台词叠加了 Soundeffects4You 录制并以 CC0 发布的观众笑声。分组依据是混音记录。</p>
-        <p>第二遍展示 SenseVoice-Small 在各段音频上的预计算输出。点高亮字会回放整句，便于听清前后文。</p>
+        <p>SenseVoice-Small 转写台词。YAMNet 每隔 0.12 秒分析约 1 秒音频，取该段最高的笑声类别得分。检测阈值按本演示的素材校准，两种模型的笑声成绩可在结果页对照。点高亮错字会回放整句，点“听检测到的笑声”可回放模型得分最高的短窗。</p>
         <p>两组使用不同台词。成绩页还会将有笑声的四段与去掉笑声的同句录音比较。评分忽略标点和空格，保留原字形，因此“6”和“六”计作一个替换。</p>
         <div class="raw-links"><a href="./reference.json" target="_blank" rel="noopener">素材与分段记录</a> · <a href="./predictions.json" target="_blank" rel="noopener">模型输出</a> · <a href="./audio/paired-clean.wav" target="_blank" rel="noopener">无笑声对照音轨</a> · <a href="./paired-control.json" target="_blank" rel="noopener">同句实验记录</a></div>
-        <a href="https://freesound.org/people/Soundeffects4You/sounds/231258/" target="_blank" rel="noopener">笑声原始录音</a> · <a href="https://github.com/FunAudioLLM/SenseVoice" target="_blank" rel="noopener">SenseVoice 项目</a></div></details>
+        <a href="https://freesound.org/people/Soundeffects4You/sounds/231258/" target="_blank" rel="noopener">笑声原始录音</a> · <a href="https://github.com/FunAudioLLM/SenseVoice" target="_blank" rel="noopener">SenseVoice 项目</a> · <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank" rel="noopener">YAMNet 文档</a></div></details>
       </div>
     </section>
   </main>

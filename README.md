@@ -10,10 +10,11 @@
 
 - 原创对白由 Windows 普通话语音康康、慧慧合成。音轨及分段台词见 `dist/audio/challenge.wav` 与 `dist/reference.json`。观众笑声由 Soundeffects4You 以 CC0 发布。[原始录音](https://freesound.org/people/Soundeffects4You/sounds/231258/)
 - 配套投屏视频为 `dist/media/challenge.mp4`。延伸放映可使用姜昆、戴志诚的《新虎口遐想》。[央视原片](https://tv.cctv.com/2017/01/27/VIDEtcYpe7nrBtRPfWrakxVr170127.shtml)
-- `scripts/infer.py` 的文件头给出 CPU 推理命令。程序按标注时间切取波形，将每段传给 SenseVoice-Small，保存原始事件标签、转写及权重和音轨的 SHA-256。网站读取 `dist/predictions.json` 中的预计算结果。[模型项目](https://github.com/FunAudioLLM/SenseVoice)
+- `scripts/infer.py` 的文件头给出 CPU 推理命令。程序按片段时间切取波形，将每段传给 SenseVoice-Small，保存原始事件标签、转写及权重和音轨的 SHA-256。网站读取 `dist/predictions.json` 中的预计算结果。[SenseVoice 项目](https://github.com/FunAudioLLM/SenseVoice)
+- 笑声检测单独使用 YAMNet。对每条含噪或干净波形的片段，以 0.975 秒滑窗、0.12 秒步长推理，使用笑声及其子类别的最高得分。阈值 0.015 经本演示的 8 段音频与同句干净对照校准，8 段中命中 4 段、误报 0 段。该结果描述演示素材，尚未在其他相声录音上评估。推理脚本只使用波形与片段时间。它保留 SenseVoice 的原始事件标签，并将 YAMNet 的峰值窗口写入 JSON 以供回放。[YAMNet 文档](https://www.tensorflow.org/hub/tutorials/yamnet)
 
 ## 评分
 
 每一组的字错率为替换、删除和插入总数除以参考总字数。规范化忽略空白和标点，保留数字写法差异。两组各四段，台词不同。另设四句配对实验，保持发声、时长与增益相同，移除笑声后重复推理。混音版本 8/57 个字错，干净版本 6/57。差异只描述这四句话。
 
-同句实验的分段输出见 `dist/paired-control.json`，干净音轨见 `dist/audio/paired-clean.wav`。用 `scripts/paired-control.py` 的文件头命令可重新渲染和推理。运行 `node scripts/build-offline.mjs` 可生成内嵌音频、视频、识别数据的单文件离线版。
+同句实验的分段输出见 `dist/paired-control.json`，干净音轨见 `dist/audio/paired-clean.wav`。复算完整流程时，先运行 `scripts/infer.py`，再按 `scripts/paired-control.py` 的文件头命令复算干净对白，最后运行 `python scripts/detect-laughter.py --model-dir .model-cache --download`。然后运行 `node scripts/build-offline.mjs` 生成内嵌音频、视频和识别数据的离线版。

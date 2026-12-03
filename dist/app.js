@@ -32,6 +32,7 @@ function label(node, value) {
 export function startChallenge(reference, predictions, controls) {
   const segments = readSegments(reference);
   const lookup = new Map((predictions?.segments || []).map(row => [row.id, row]));
+  const detector = predictions?.laughterDetector?.model;
   const byId = key => document.getElementById(key);
   const audio = byId("audio");
   const play = byId("play");
@@ -132,13 +133,13 @@ export function startChallenge(reference, predictions, controls) {
     audio.currentTime = 0;
     updatePosition();
   }
-  function replay(segment, index) {
+  function replay(segment, index, name = clipName(index)) {
     if (mediaFailed) { say("音频载入失败，请刷新后重试。"); return; }
     resetBoundary();
     audio.currentTime = segment.start;
     clipEnd = segment.end;
     updatePosition();
-    say("回放" + clipName(index) + "，" + timeText(segment.start) + " 至 " + timeText(segment.end));
+    say("回放" + name + "，" + segment.start.toFixed(2) + " 至 " + segment.end.toFixed(2) + " 秒");
     void playAudio();
   }
   function toggle(segment) {
@@ -167,7 +168,13 @@ export function startChallenge(reference, predictions, controls) {
       const judgment = typeof model?.laughter !== "boolean" ? "暂无判断" : model.laughter ? "有笑声" : "无笑声";
       const flags = element("span", "review-flags");
       flags.append(element("span", "review-flag", "你的标记 · " + (marked.has(segment.id) ? "有" : "无")),
-        element("span", "review-flag", "参考 · " + truth), element("span", "review-flag", "模型 · " + judgment));
+        element("span", "review-flag", "参考 · " + truth), element("span", "review-flag", (detector || "模型") + " · " + judgment));
+      const hit = model?.laughterDetection;
+      if (model?.laughter && Number.isFinite(hit?.start) && Number.isFinite(hit?.end) && hit.end > hit.start) {
+        const listen = button("clip-play laugh-window", "听检测到的笑声", () => replay(hit, index, "检测到的笑声"));
+        listen.setAttribute("aria-label", "听检测到的笑声，" + hit.start.toFixed(2) + " 至 " + hit.end.toFixed(2) + " 秒");
+        flags.append(listen);
+      }
       heading.append(clip, flags);
       const ref = transcriptLine("参考台词", segment.reference);
       const hyp = transcriptLine("模型转写", "");
@@ -227,7 +234,15 @@ export function startChallenge(reference, predictions, controls) {
     metrics.append(element("h3", "", "笑声判断"));
     const humans = laughterScore(segments, row => marked.has(row.id));
     const machines = laughterScore(segments, row => lookup.get(row.id)?.laughter);
-    for (const [name, score] of [["你的标记", humans], ["模型判断", machines]]) {
+    const comparisons = [["你的标记", humans], [detector ? detector + " 短窗检测" : "模型判断", machines]];
+    if (detector) {
+      const baseline = laughterScore(segments, row => {
+        const event = lookup.get(row.id)?.event;
+        return typeof event === "string" ? event === "<|Laughter|>" : undefined;
+      });
+      comparisons.push(["SenseVoice-Small 整段标签", baseline]);
+    }
+    for (const [name, score] of comparisons) {
       const totalCorrect = score.hits + score.correctNegatives;
       const detail = score.evaluated ? "答对 " + totalCorrect + "/" + score.evaluated + " 段 · 命中 " + score.hits +
         " · 漏报 " + score.misses + " · 误报 " + score.falseAlarms + " · 正确排除 " + score.correctNegatives : "暂无可核验的事件判断";

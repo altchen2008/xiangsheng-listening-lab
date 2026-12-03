@@ -636,6 +636,12 @@ h1,h2,h3,p {
   background:#f1eee8;
 }
 
+.laugh-window {
+  color:#75271f;
+  background:#f9ded2;
+  border-color:#b97b6b;
+}
+
 .transcript-line {
   display:grid;
   grid-template-columns:4.7rem 1fr;

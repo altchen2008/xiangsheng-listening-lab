@@ -47,7 +47,13 @@ test("blind marks are reversible, reveal exposes measured errors, replays stop, 
     {id:"b", start:4, end:10, reference:"相声", laughter:true}
   ]};
   const controls = {segments:[{id:"b", reference:"相声", clean:{text:"相声"}, mixed:{text:"香声"}}]};
-  startChallenge(reference,{segments:[{id:"a",text:"先生",laughter:false},{id:"b",text:"香声",laughter:true}]}, controls);
+  startChallenge(reference, {
+    laughterDetector: {model:"YAMNet"},
+    segments: [
+      {id:"a",text:"先生",event:"<|Speech|>",laughter:false},
+      {id:"b",text:"香声",event:"<|Speech|>",laughter:true,laughterDetection:{start:6.5,end:7.475}}
+    ]
+  }, controls);
   assert.equal(body.dataset.stage, "blind");
   assert.equal(get("review").textContent, "");
   assert(!get("segments").textContent.includes("相声"));
@@ -62,6 +68,13 @@ test("blind marks are reversible, reveal exposes measured errors, replays stop, 
   get("primary").fire("click");
   assert.equal(body.dataset.stage, "reveal");
   assert.equal(audio.currentTime, 0);
+  const laugh = get("review").findClass("clip-play laugh-window");
+  assert.match(laugh.attributes["aria-label"], /6.50/);
+  laugh.fire("click");
+  assert.equal(audio.currentTime, 6.5);
+  audio.currentTime = 7.475;
+  audio.fire("timeupdate");
+  assert.equal(audio.paused, true);
   const error = get("review").findClass("diff-button");
   assert.equal(error.dataset.kind, "replace");
   error.fire("click");
@@ -74,6 +87,8 @@ test("blind marks are reversible, reveal exposes measured errors, replays stop, 
   assert.match(get("results").textContent, /50.0%/);
   assert.match(get("results").textContent, /同句对照.*原始对白0.0%0 个字错 \/ 2 个参考字叠加笑声50.0%1 个字错 \/ 2 个参考字/);
   assert.match(get("results").textContent, /答对 2\/2 段/);
+  assert.match(get("results").textContent, /YAMNet 短窗检测100.0%答对 2\/2 段/);
+  assert.match(get("results").textContent, /SenseVoice-Small 整段标签50.0%答对 1\/2 段/);
   get("restart").fire("click");
   assert.equal(body.dataset.stage, "blind");
   assert.equal(get("marks-count").textContent, "0");

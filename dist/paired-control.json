@@ -20,11 +20,16 @@
       "mixed": {
         "id": "s3",
         "text": "早上6点，他问您醒了吗？我说还没有。",
-        "laughter": false,
+        "laughter": true,
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。",
+        "laughterDetection": {
+          "score": 0.019531,
+          "start": 9.089688,
+          "end": 10.064687
+        }
       },
       "clean": {
         "id": "s3",
@@ -33,7 +38,12 @@
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您行了吗？我说还没有。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您行了吗？我说还没有。",
+        "laughterDetection": {
+          "score": 0.0,
+          "start": 6.089688,
+          "end": 7.064687
+        }
       }
     },
     {
@@ -44,11 +54,16 @@
       "mixed": {
         "id": "s4",
         "text": "都会抢答了，这还睡着了。",
-        "laughter": false,
+        "laughter": true,
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。",
+        "laughterDetection": {
+          "score": 0.082031,
+          "start": 12.844312,
+          "end": 13.819313
+        }
       },
       "clean": {
         "id": "s4",
@@ -57,7 +72,12 @@
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，您者还睡着呢。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，您者还睡着呢。",
+        "laughterDetection": {
+          "score": 0.0,
+          "start": 11.524313,
+          "end": 12.499313
+        }
       }
     },
     {
@@ -68,11 +88,16 @@
       "mixed": {
         "id": "s7",
         "text": "他给我留了张请假条，理由是用户拒绝开机。",
-        "laughter": false,
+        "laughter": true,
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。",
+        "laughterDetection": {
+          "score": 0.109375,
+          "start": 25.145563,
+          "end": 26.120562
+        }
       },
       "clean": {
         "id": "s7",
@@ -81,7 +106,12 @@
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。",
+        "laughterDetection": {
+          "score": 0.0,
+          "start": 21.065562,
+          "end": 22.040563
+        }
       }
     },
     {
@@ -92,11 +122,16 @@
       "mixed": {
         "id": "s8",
         "text": "或下回您上班，让闹中出您睡觉。",
-        "laughter": false,
+        "laughter": true,
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。",
+        "laughterDetection": {
+          "score": 0.148438,
+          "start": 29.288812,
+          "end": 30.263813
+        }
       },
       "clean": {
         "id": "s8",
@@ -105,8 +140,21 @@
         "event": "<|Speech|>",
         "emotion": "<|NEUTRAL|>",
         "language": "<|zh|>",
-        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹钟替您睡觉。"
+        "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹钟替您睡觉。",
+        "laughterDetection": {
+          "score": 0.003906,
+          "start": 30.368813,
+          "end": 31.343812
+        }
       }
     }
-  ]
+  ],
+  "laughterDetector": {
+    "model": "YAMNet",
+    "modelUrl": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite",
+    "modelSha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+    "windowSeconds": 0.975,
+    "hopSeconds": 0.12,
+    "threshold": 0.015
+  }
 }

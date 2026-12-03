@@ -18,7 +18,12 @@
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>昨儿我买了个智能闹钟，专治赖床。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>昨儿我买了个智能闹钟，专治赖床。",
+      "laughterDetection": {
+        "score": 0.0,
+        "start": 0.0,
+        "end": 0.975
+      }
     },
     {
       "id": "s2",
@@ -27,25 +32,40 @@
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>这我得学学，他怎么叫你呀？"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>这我得学学，他怎么叫你呀？",
+      "laughterDetection": {
+        "score": 0.0,
+        "start": 3.067063,
+        "end": 4.042063
+      }
     },
     {
       "id": "s3",
       "text": "早上6点，他问您醒了吗？我说还没有。",
-      "laughter": false,
+      "laughter": true,
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>早上6点，他问您醒了吗？我说还没有。",
+      "laughterDetection": {
+        "score": 0.019531,
+        "start": 9.089688,
+        "end": 10.064687
+      }
     },
     {
       "id": "s4",
       "text": "都会抢答了，这还睡着了。",
-      "laughter": false,
+      "laughter": true,
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>都会抢答了，这还睡着了。",
+      "laughterDetection": {
+        "score": 0.082031,
+        "start": 12.844312,
+        "end": 13.819313
+      }
     },
     {
       "id": "s5",
@@ -54,7 +74,12 @@
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>第二天我学聪明了，他问什么我都不答。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>第二天我学聪明了，他问什么我都不答。",
+      "laughterDetection": {
+        "score": 0.0,
+        "start": 15.225,
+        "end": 16.2
+      }
     },
     {
       "id": "s6",
@@ -63,25 +88,48 @@
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>那他总该把你叫醒了吧。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>那他总该把你叫醒了吧。",
+      "laughterDetection": {
+        "score": 0.0,
+        "start": 18.636187,
+        "end": 19.611187
+      }
     },
     {
       "id": "s7",
       "text": "他给我留了张请假条，理由是用户拒绝开机。",
-      "laughter": false,
+      "laughter": true,
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>他给我留了张请假条，理由是用户拒绝开机。",
+      "laughterDetection": {
+        "score": 0.109375,
+        "start": 25.145563,
+        "end": 26.120562
+      }
     },
     {
       "id": "s8",
       "text": "或下回您上班，让闹中出您睡觉。",
-      "laughter": false,
+      "laughter": true,
       "event": "<|Speech|>",
       "emotion": "<|NEUTRAL|>",
       "language": "<|zh|>",
-      "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。"
+      "raw": "<|zh|><|NEUTRAL|><|Speech|>或下回您上班，让闹中出您睡觉。",
+      "laughterDetection": {
+        "score": 0.148438,
+        "start": 29.288812,
+        "end": 30.263813
+      }
     }
-  ]
+  ],
+  "laughterDetector": {
+    "model": "YAMNet",
+    "modelUrl": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite",
+    "modelSha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+    "windowSeconds": 0.975,
+    "hopSeconds": 0.12,
+    "threshold": 0.015
+  }
 }
