@@ -41,6 +41,31 @@ try {
     await page.getByRole('heading', { name: '打开本地转写工作台' }).waitFor();
     assert.equal(await page.getByRole('link', { name: '连接已启动的工作台' }).getAttribute('href'),
       'http://127.0.0.1:8765/studio.html');
+    const job = '4'.repeat(32);
+    await page.route('**/api/status', route => route.fulfill({ json: { studio: true, laughterTranscript: true } }));
+    await page.route('**/api/jobs', route => route.fulfill({ status: 202, json: { job } }));
+    await page.route('**/api/jobs/' + job, route => route.fulfill({ json: {
+      state: 'done', stage: '完成', progress: 100,
+      result: {
+        title: '时间对齐测试', audio: './audio/challenge.wav',
+        segments: [{ start: 0, end: 12, text: '前文。第一段台词。后文。' }],
+        laughter: [{ start: 3.12, end: 4.85, text: '第一段台词。' }, { start: 7.23, end: 8.91, text: '' }],
+      },
+    } }));
+    await page.reload();
+    await page.getByLabel('B 站公开视频地址').fill('https://www.bilibili.com/video/BV1K3Gz6pEoo/');
+    await page.getByRole('button', { name: '开始转写' }).click();
+    await page.getByRole('heading', { name: '笑声与台词对照' }).waitFor();
+    const laughter = await page.locator('#laughter li').allTextContents();
+    assert.deepEqual(laughter, [
+      '00:03.12 – 00:04.85第一段台词。',
+      '00:07.23 – 00:08.91这段没有识别出台词',
+    ]);
+    await page.getByRole('button', { name: '播放 00:03.12 – 00:04.85' }).click();
+    await page.waitForFunction(() => {
+      const sound = document.querySelector('#studio-audio');
+      return !sound.paused && sound.currentTime >= 3.12 && sound.currentTime < 4.85;
+    });
     await page.close();
     console.log('Passed real browser flow at width ' + viewport.width);
   }

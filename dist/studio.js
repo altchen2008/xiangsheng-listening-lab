@@ -15,6 +15,10 @@ function timecode(time, detailed = false) {
   return detailed ? timeText + "," + String(ms % 1000).padStart(3, "0") : timeText;
 }
 
+function preciseTime(time) {
+  return timecode(time) + "." + String(Math.floor(milliseconds(time) / 10) % 100).padStart(2, "0");
+}
+
 async function api(path, options) {
   const response = await fetch(path, { cache: "no-store", ...options });
   if (!response.headers.get("Content-Type")?.includes("application/json")) throw new Error("转写工作台未连接。");
@@ -31,7 +35,7 @@ function save(content, filename, type) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-function renderList(id, rows, placeholder) {
+function renderList(id, rows, placeholder, paired = false) {
   const list = byId(id);
   list.replaceChildren();
   if (!rows.length) {
@@ -43,8 +47,9 @@ function renderList(id, rows, placeholder) {
     const item = document.createElement("li");
     const play = document.createElement("button");
     play.type = "button";
-    play.className = "clip-play";
-    play.textContent = timecode(row.start) + " – " + timecode(row.end);
+    play.className = paired ? "clip-play laugh-time" : "clip-play";
+    const format = paired ? preciseTime : timecode;
+    play.textContent = format(row.start) + " – " + format(row.end);
     play.setAttribute("aria-label", "播放 " + play.textContent);
     play.addEventListener("click", async () => {
       audio.currentTime = row.start;
@@ -52,9 +57,10 @@ function renderList(id, rows, placeholder) {
       try { await audio.play(); } catch { status.textContent = "请点击播放器开始播放。"; }
     });
     item.append(play);
-    if (row.text) {
+    if (paired || row.text) {
       const text = document.createElement("p");
-      text.textContent = row.text;
+      text.textContent = row.text || (row.text === "" ? "这段没有识别出台词" : "请重启工作台后重新转写");
+      if (!row.text) text.className = "no-transcript";
       item.append(text);
     }
     list.append(item);
@@ -70,7 +76,8 @@ function render(data) {
   audio.src = data.audio;
   playUntil = undefined;
   renderList("transcript", data.segments, "这个音轨里没有可展示的台词。");
-  renderList("laughter", data.laughter, "没有检测到笑声。");
+  byId("laughter-summary").textContent = "共检测到 " + data.laughter.length + " 段。点击时间可回听对应的笑声和台词。";
+  renderList("laughter", data.laughter, "没有检测到笑声。", true);
   byId("download-text").disabled = !data.segments.length;
   byId("download-srt").disabled = !data.segments.length;
   output.hidden = false;
@@ -148,6 +155,7 @@ try {
   const capability = await api("/api/status");
   if (!capability.studio) throw new Error("转写工作台未连接。");
   byId("input-panel").hidden = false;
+  if (!capability.laughterTranscript) status.textContent = "请重启本机工作台以启用笑声与台词对照。";
 } catch {
   byId("setup").hidden = false;
 }

@@ -6,7 +6,7 @@
   <meta name="description" content="粘贴 B 站链接，自动转写台词、检测笑声并导出字幕。">
   <title>视频转写 · 听觉实验室</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./studio.css?v=2">
 </head>
 <body>
   <header class="topbar"><div class="wrap bar-content">
@@ -57,12 +57,16 @@
       </div>
       <audio id="studio-audio" controls preload="metadata"></audio>
       <div class="studio-results">
+        <section aria-labelledby="laughter-title">
+          <h3 id="laughter-title">笑声与台词对照</h3>
+          <p id="laughter-summary" class="studio-hint"></p>
+          <ol id="laughter" class="time-list laughter-list"></ol>
+        </section>
         <section><h3>带时间的转写</h3><ol id="transcript" class="time-list"></ol></section>
-        <section><h3>检测到的笑声</h3><ol id="laughter" class="time-list"></ol></section>
       </div>
     </section>
     <noscript>请启用 JavaScript 以提交链接和下载字幕。</noscript>
   </main>
-  <script type="module" src="./studio.js"></script>
+  <script type="module" src="./studio.js?v=2"></script>
 </body>
 </html>

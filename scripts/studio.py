@@ -22,12 +22,14 @@ import numpy as np
 
 from bilibili import MAX_BYTES, MAX_SECONDS, download_audio, public_video_url
 from infer import check_model, create_recognizer, recognize
+from studio_timing import associate_speech, laughter_intervals, timed_tokens
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 16000
 JOB_PATH = re.compile(r"/api/jobs/([a-f0-9]{32})(/audio)?")
 JOB_LIFETIME = 60 * 60
+STUDIO_LAUGHTER_THRESHOLD = 0.011
 
 
 def decode_audio(source, output):
@@ -67,12 +69,11 @@ def spans(signal):
 
 def laughter_windows(signal, detector_spec, model, input_index, output_index, report):
     window, hop = detector_spec["WINDOW"], detector_spec["HOP"]
-    columns, threshold = list(detector_spec["LAUGHTER_CLASSES"]), detector_spec["THRESHOLD"]
+    columns = list(detector_spec["LAUGHTER_CLASSES"])
     last = max(0, len(signal) - window)
-    hits = []
-    for index in range(0, last + hop, hop):
-        offset = min(index, last)
-        if index % (hop * 200) == 0:
+    windows = []
+    for index, offset in enumerate([*range(0, last, hop), last]):
+        if index % 200 == 0:
             report("检测笑声", min(98, 72 + round(offset / max(1, last) * 26)))
         samples = signal[offset:offset + window]
         if len(samples) < window:
@@ -80,18 +81,10 @@ def laughter_windows(signal, detector_spec, model, input_index, output_index, re
         model.set_tensor(input_index, samples)
         model.invoke()
         score = float(model.get_tensor(output_index).reshape(-1)[columns].max())
-        if score < threshold:
-            continue
-        end = min(offset + window, len(signal))
-        if hits and offset < hits[-1]["end"]:
-            hits[-1]["end"] = end
-            hits[-1]["score"] = max(hits[-1]["score"], score)
-        else:
-            hits.append({"start": offset, "end": end, "score": score})
-    return [
-        {"start": round(hit["start"] / RATE, 3), "end": round(hit["end"] / RATE, 3), "score": round(hit["score"], 4)}
-        for hit in hits
-    ]
+        windows.append((offset, min(offset + window, len(signal)), score))
+    return laughter_intervals(
+        windows, len(signal), RATE, STUDIO_LAUGHTER_THRESHOLD, detector_spec["THRESHOLD"],
+    )
 
 
 class Studio:
@@ -153,13 +146,15 @@ class Studio:
                 model = spec["Interpreter"](model_content=weights, num_threads=2)
                 model.allocate_tensors()
                 self.detector = (spec, model, model.get_input_details()[0]["index"], model.get_output_details()[0]["index"])
-            text = []
+            text, tokens = [], []
             for start, end in spans(signal):
                 report("转写台词", 25 + round(end / len(signal) * 45))
                 prediction = recognize(self.speech, signal[start:end], RATE)
                 if prediction.text.strip():
                     text.append({"start": round(start / RATE, 3), "end": round(end / RATE, 3), "text": prediction.text.strip()})
+                    tokens.extend(timed_tokens(prediction, start, end, RATE))
             laughter = laughter_windows(signal, *self.detector, report)
+            associate_speech(laughter, tokens)
             self.update(key, state="done", stage="完成", progress=100, expires=time.monotonic() + JOB_LIFETIME, result={
                 "title": title, "sourceUrl": source_url, "duration": round(len(signal) / RATE, 3),
                 "segments": text, "laughter": laughter, "audio": f"/api/jobs/{key}/audio",
@@ -198,7 +193,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         path = urlsplit(self.path).path
         if path == "/api/status":
-            self.json_response(200, {"studio": True, "maxBytes": MAX_BYTES})
+            self.json_response(200, {"studio": True, "laughterTranscript": True, "maxBytes": MAX_BYTES})
             return
         if match := JOB_PATH.fullmatch(path):
             key, wants_audio = match.groups()

@@ -68,8 +68,8 @@
 
 .studio-results {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 25px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
   margin-top: 22px;
 }
 
@@ -92,8 +92,37 @@
   font-family: var(--mono);
 }
 
+.laughter-list li {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: start;
+  gap: 10px 12px;
+}
+
+.laughter-list .laugh-time {
+  border-color: #b97b6b;
+  background: #f9ded2;
+  color: #75271f;
+}
+
+.laughter-list p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.laughter-list .no-transcript {
+  color: var(--muted);
+}
+
 @media (max-width: 720px) {
   .studio-results {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .laughter-list li {
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
 }
