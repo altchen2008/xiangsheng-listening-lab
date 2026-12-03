@@ -43,15 +43,15 @@ function createFixture() {
 test("blind marks are reversible, reveal exposes measured errors, replays stop, results and restart reset correctly", () => {
   const {audio, body, get} = createFixture();
   const reference = {segments:[
-    {id:"a", start:0, end:4, reference:"先生", laughter:false},
+    {id:"a", start:0, end:4, reference:"它六点啊！", laughter:false},
     {id:"b", start:4, end:10, reference:"相声", laughter:true}
   ]};
   const controls = {segments:[{id:"b", reference:"相声", clean:{text:"相声"}, mixed:{text:"香声"}}]};
   startChallenge(reference, {
     laughterDetector: {model:"YAMNet"},
     segments: [
-      {id:"a",text:"先生",event:"<|Speech|>",laughter:false},
-      {id:"b",text:"香声",event:"<|Speech|>",laughter:true,laughterDetection:{start:6.5,end:7.475}}
+      {id:"a",text:"他6点呀。",event:"<|Speech|>",laughter:false},
+      {id:"b",text:"香声。",event:"<|Speech|>",laughter:true,laughterDetection:{start:6.5,end:7.475}}
     ]
   }, controls);
   assert.equal(body.dataset.stage, "blind");
@@ -68,6 +68,9 @@ test("blind marks are reversible, reveal exposes measured errors, replays stop, 
   get("primary").fire("click");
   assert.equal(body.dataset.stage, "reveal");
   assert.equal(audio.currentTime, 0);
+  assert.equal(get("review").children[1].findClass("diff-button"), undefined);
+  assert.match(get("review").textContent, /模型转写他6点呀。/);
+  assert.match(get("review").textContent, /模型转写香声。/);
   const laugh = get("review").findClass("clip-play laugh-window");
   assert.match(laugh.attributes["aria-label"], /6.50/);
   laugh.fire("click");

@@ -157,7 +157,7 @@ export function startChallenge(reference, predictions, controls) {
     return { line, content };
   }
   function populateReview() {
-    const legend = element("p", "review-legend", "点高亮字回放所属片段。“漏”表示模型漏听，“多”表示模型多写。逐字比较已统一大小写、全半角并忽略空白及标点。");
+    const legend = element("p", "review-legend", "点击高亮字回放所属片段。“漏”表示漏字，“多”表示多字。标点、空格和等价写法（如“六／6”“他／它”“啊／呀”）都不计错。");
     review.replaceChildren(legend);
     segments.forEach((segment, index) => {
       const model = lookup.get(segment.id);
@@ -180,8 +180,11 @@ export function startChallenge(reference, predictions, controls) {
       const hyp = transcriptLine("模型转写", "");
       if (typeof model?.text === "string") {
         const { edits } = alignCharacters(segment.reference, model.text);
+        let cursor = 0;
         for (const edit of edits) {
-          if (edit.kind === "equal") { hyp.content.append(edit.actual); continue; }
+          if (edit.kind === "equal" || (edit.kind !== "delete" && edit.end <= cursor)) continue;
+          if (edit.start > cursor) hyp.content.append(model.text.slice(cursor, edit.start));
+          cursor = Math.max(cursor, edit.end);
           const words = edit.kind === "replace" ? "把“" + edit.expected + "”识别为“" + edit.actual + "”"
             : edit.kind === "delete" ? "漏听“" + edit.expected + "”" : "多写“" + edit.actual + "”";
           const glyph = edit.kind === "delete" ? "漏·" + edit.expected : edit.kind === "insert" ? "多·" + edit.actual : edit.actual;
@@ -191,7 +194,8 @@ export function startChallenge(reference, predictions, controls) {
           diff.setAttribute("aria-label", diff.title);
           hyp.content.append(diff);
         }
-        if (!edits.length) hyp.content.textContent = "（无文字）";
+        hyp.content.append(model.text.slice(cursor));
+        if (!edits.length && !model.text.trim()) hyp.content.textContent = "（无文字）";
       } else hyp.content.textContent = "尚无可核验的识别结果";
       row.append(heading, ref.line, hyp.line);
       review.append(row);
@@ -206,14 +210,14 @@ export function startChallenge(reference, predictions, controls) {
       const card = element("article", "score-card");
       card.dataset.group = group.laughter ? "laughter" : "clean";
       const detail = group.evaluated ? group.errors + " 个字错 / " + group.length + " 个参考字" : "尚无可核验的识别结果";
-      card.append(element("h3", "score-heading", group.laughter ? "有笑声组 · 字错率" : "无笑声组 · 字错率"),
+      card.append(element("h3", "score-heading", group.laughter ? "有笑声组 · 规范化字错率" : "无笑声组 · 规范化字错率"),
         element("strong", "score-value", percentage(group.errors, group.length)),
         element("p", "score-detail", detail),
         element("p", "score-detail", "已计 " + group.evaluated + "/" + group.total + " 段 · 替换 " + group.substitutions + " · 漏字 " + group.deletions + " · 多字 " + group.insertions));
       grid.append(card);
     }
     scorePanel.append(grid);
-    const note = "字错率 =（替换字数 + 漏字数 + 多字数）÷ 参考字数，越低越好。按整组字数加权，数字和汉字保留原写法。本次两组的台词不同，差值仅描述这段音轨。";
+    const note = "规范化字错率 =（替换字数 + 漏字数 + 多字数）÷ 参考字数。先统一等价写法并去掉标点、空格，再按整组参考字数计算。";
     scorePanel.append(element("p", "score-note", note));
 
     const paired = pairedScore(segments, controls);

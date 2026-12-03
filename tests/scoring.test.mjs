@@ -8,11 +8,19 @@ test("normalization supports punctuation, compatibility characters and supplemen
   assert.equal(alignment.length, 3);
 });
 
+test("digit spellings, spoken pronouns and equivalent interjections carry no edit cost", () => {
+  const alignment = alignCharacters("它说：早上六点啊！ 哎，哦。", "他说早上６点呀，唉，噢！");
+  assert.equal(alignment.errors, 0);
+  assert.equal(alignment.length, 9);
+  assert.equal(alignCharacters("早上六点", "早上7点").errors, 1);
+  assert.equal(alignCharacters("您醒了吗", "醒了吗").errors, 1);
+});
+
 test("alignment explains substitution, insertion and missing text", () => {
   const errors = (expected, actual) => alignCharacters(expected, actual).edits.filter(edit => edit.kind !== "equal");
-  assert.deepEqual(errors("听戏", "听细"), [{ kind: "replace", expected: "戏", actual: "细" }]);
-  assert.deepEqual(errors("听戏", "听场戏"), [{ kind: "insert", expected: "", actual: "场" }]);
-  assert.deepEqual(errors("听戏", "戏"), [{ kind: "delete", expected: "听", actual: "" }]);
+  assert.deepEqual(errors("听戏", "听，细！"), [{ kind: "replace", expected: "戏", actual: "细", start: 2, end: 3 }]);
+  assert.deepEqual(errors("听戏", "听场戏"), [{ kind: "insert", expected: "", actual: "场", start: 1, end: 2 }]);
+  assert.deepEqual(errors("听戏", "戏"), [{ kind: "delete", expected: "听", actual: "", start: 0, end: 0 }]);
 });
 
 const segments = [
@@ -22,7 +30,7 @@ const segments = [
   { id: "4", start: 8, end: 9, reference: "好", laughter: false }
 ];
 test("aggregate CER uses character totals, includes empty recognitions, skips missing rows", () => {
-  const models = new Map([["1", {text:"听相声呀"}], ["2", {text:""}], ["3", {text:"我的天"}]]);
+  const models = new Map([["1", {text:"听相声啊！"}], ["2", {text:""}], ["3", {text:"我的天"}]]);
   const [clean, laughter] = groupScores(segments, models);
   assert.deepEqual([laughter.length, laughter.errors, laughter.deletions, laughter.evaluated], [5, 1, 1, 2]);
   assert.deepEqual([clean.length, clean.errors, clean.evaluated, clean.total], [4, 1, 1, 2]);
@@ -42,7 +50,7 @@ test("half-open boundaries allow a gap and reject overlapping intervals", () => 
 
 test("paired CER uses only matched laughter clips with complete results on both sides", () => {
   const results = [
-    {id:"1", reference:"听相声呀", clean:{text:"听相声呀"}, mixed:{text:"听响声呀"}},
+    {id:"1", reference:"听相声呀", clean:{text:"听相声啊。"}, mixed:{text:"听响声啊。"}},
     {id:"2", reference:"谁", clean:{text:""}, mixed:{text:"谁"}},
     {id:"3", reference:"我的天哪", clean:{text:""}, mixed:{text:"我的天哪"}},
     {id:"4", reference:"好", clean:{text:"好"}}

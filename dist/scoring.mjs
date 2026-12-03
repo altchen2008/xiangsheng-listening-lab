@@ -1,11 +1,35 @@
-// The comparison unit is one Unicode code point after the same normalization on both sides.
+const equivalents = new Map([
+  ...Array.from("零一二三四五六七八九", (digit, index) => [digit, String(index)]),
+  ["〇", "0"],
+  ["她", "他"], ["它", "他"],
+  ["呀", "啊"], ["唉", "哎"], ["噢", "哦"],
+]);
+const graphemes = new Intl.Segmenter("zh", { granularity: "grapheme" });
+
+// Match normalized characters, with source offsets for highlighting the original text.
+function comparisonUnits(value) {
+  const units = [];
+  for (const { segment, index } of graphemes.segment(value)) {
+    const cleaned = segment.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]/gu, "");
+    for (const character of cleaned) {
+      units.push({
+        key: equivalents.get(character) ?? character,
+        original: segment,
+        start: index,
+        end: index + segment.length,
+      });
+    }
+  }
+  return units;
+}
+
 export function normalizedChars(value) {
-  return Array.from(value.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]/gu, ""));
+  return comparisonUnits(value).map(unit => unit.key);
 }
 
 export function alignCharacters(reference, hypothesis) {
-  const left = normalizedChars(reference);
-  const right = normalizedChars(hypothesis);
+  const left = comparisonUnits(reference);
+  const right = comparisonUnits(hypothesis);
   const distance = Array.from({ length: left.length + 1 }, () => new Uint32Array(right.length + 1));
   for (let i = 0; i <= left.length; i++) distance[i][0] = i;
   for (let j = 0; j <= right.length; j++) distance[0][j] = j;
@@ -14,7 +38,7 @@ export function alignCharacters(reference, hypothesis) {
       distance[i][j] = Math.min(
         distance[i - 1][j] + 1,
         distance[i][j - 1] + 1,
-        distance[i - 1][j - 1] + Number(left[i - 1] !== right[j - 1])
+        distance[i - 1][j - 1] + Number(left[i - 1].key !== right[j - 1].key)
       );
     }
   }
@@ -23,14 +47,19 @@ export function alignCharacters(reference, hypothesis) {
   let j = right.length;
   const edits = [];
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && distance[i][j] === distance[i - 1][j - 1] + Number(left[i - 1] !== right[j - 1])) {
+    if (i > 0 && j > 0 && distance[i][j] === distance[i - 1][j - 1] + Number(left[i - 1].key !== right[j - 1].key)) {
       const expected = left[--i];
       const actual = right[--j];
-      edits.push({ kind: expected === actual ? "equal" : "replace", expected, actual });
+      edits.push({
+        kind: expected.key === actual.key ? "equal" : "replace",
+        expected: expected.original, actual: actual.original, start: actual.start, end: actual.end,
+      });
     } else if (i > 0 && distance[i][j] === distance[i - 1][j] + 1) {
-      edits.push({ kind: "delete", expected: left[--i], actual: "" });
+      const position = right[j]?.start ?? right.at(-1)?.end ?? hypothesis.length;
+      edits.push({ kind: "delete", expected: left[--i].original, actual: "", start: position, end: position });
     } else {
-      edits.push({ kind: "insert", expected: "", actual: right[--j] });
+      const actual = right[--j];
+      edits.push({ kind: "insert", expected: "", actual: actual.original, start: actual.start, end: actual.end });
     }
   }
   return { edits: edits.reverse(), errors: distance[left.length][right.length], length: left.length };

@@ -60,7 +60,7 @@
         <a href="https://tv.cctv.com/2017/01/27/VIDEtcYpe7nrBtRPfWrakxVr170127.shtml" target="_blank" rel="noopener noreferrer"><strong>《新虎口遐想》</strong><span>央视春晚原片 · 姜昆、戴志诚</span></a>
         <details><summary>挑战音轨与识别方法</summary><div class="notes"><p id="source-details">《智能闹钟》为原创对白，由普通话合成语音康康、慧慧演绎。部分台词叠加了 Soundeffects4You 录制并以 CC0 发布的观众笑声。分组依据是混音记录。</p>
         <p>SenseVoice-Small 转写台词。YAMNet 每隔 0.12 秒分析约 1 秒音频，取该段最高的笑声类别得分。检测阈值按本演示的素材校准，两种模型的笑声成绩可在结果页对照。点高亮错字会回放整句，点“听检测到的笑声”可回放模型得分最高的短窗。</p>
-        <p>两组使用不同台词。成绩页还会将有笑声的四段与去掉笑声的同句录音比较。评分忽略标点和空格，保留原字形，因此“6”和“六”计作一个替换。</p>
+        <p>两组使用不同台词。成绩页还会比较四段含笑声的录音和各自去掉笑声的版本。评分忽略标点和空格，统一全半角、大小写，以及逐位数字（如“六”和“6”）、“他／她／它”和“啊／呀”“哎／唉”“哦／噢”。</p>
         <div class="raw-links"><a href="./reference.json" target="_blank" rel="noopener">素材与分段记录</a> · <a href="./predictions.json" target="_blank" rel="noopener">模型输出</a> · <a href="./audio/paired-clean.wav" target="_blank" rel="noopener">无笑声对照音轨</a> · <a href="./paired-control.json" target="_blank" rel="noopener">同句实验记录</a></div>
         <a href="https://freesound.org/people/Soundeffects4You/sounds/231258/" target="_blank" rel="noopener">笑声原始录音</a> · <a href="https://github.com/FunAudioLLM/SenseVoice" target="_blank" rel="noopener">SenseVoice 项目</a> · <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank" rel="noopener">YAMNet 文档</a></div></details>
       </div>
