@@ -46,6 +46,19 @@
   text-decoration: none;
 }
 
+#public-demo {
+  scroll-margin-top: 1rem;
+}
+
+#public-demo .quiet {
+  text-decoration: none;
+}
+
+.demo-list a {
+  font-family: var(--mono);
+  text-decoration: none;
+}
+
 #setup .studio-actions {
   margin-top: 16px;
 }

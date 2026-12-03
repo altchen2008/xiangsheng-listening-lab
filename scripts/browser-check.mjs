@@ -39,6 +39,10 @@ try {
     assert.deepEqual(faults, []);
     await page.getByRole('link', { name: '视频转写' }).click();
     await page.getByRole('heading', { name: '打开本地转写工作台' }).waitFor();
+    await page.getByRole('heading', { name: '公开演示' }).waitFor();
+    assert.equal(await page.locator('#public-demo li').count(), 7);
+    assert.match(await page.locator('#public-demo li a').first().getAttribute('href'), /BV1K3Gz6pEoo\/\?t=206$/);
+    assert.equal(await page.locator('#input-panel').isVisible(), false);
     assert.equal(await page.getByRole('link', { name: '连接已启动的工作台' }).getAttribute('href'),
       'http://127.0.0.1:8765/studio.html');
     const job = '4'.repeat(32);

@@ -8,6 +8,8 @@
 
 ## 转写自己的视频
 
+公开演示可直接查看示例的笑声时间和自动转写，并按时间前往 B 站原片。[公开演示页](https://altchen2008.github.io/xiangsheng-listening-lab/studio.html#public-demo)
+
 Windows 上解压完整源码后，双击「启动视频转写.cmd」。首次运行会安装 Python 依赖，首次提交会下载约 240 MB 的模型。启动器可使用电脑已安装的 64 位 Python 3.12，或 Codex 自带的 Python。浏览器打开转写页后，粘贴 B 站公开视频链接，或者选择本地音频／视频文件。
 
 处理完成后可按时间回听台词和笑声，并下载 TXT 或 SRT。SRT 采用约 10 秒的识别片段边界，适合粗对齐。「笑声与台词对照」使用 SenseVoice 的词元时间戳，只摘取落在每个笑声区间内的转写文字，无台词时单独标示。

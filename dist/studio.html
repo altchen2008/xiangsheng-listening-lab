@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="粘贴 B 站链接，自动转写台词、检测笑声并导出字幕。">
+  <meta name="description" content="查看公开的笑声与台词对照演示，或在本机转写自己的 B 站视频。">
   <title>视频转写 · 听觉实验室</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./studio.css?v=2">
+  <link rel="stylesheet" href="./studio.css?v=3">
 </head>
 <body>
   <header class="topbar"><div class="wrap bar-content">
@@ -17,11 +17,31 @@
     <section class="studio-intro">
       <p class="kicker"><span class="line" aria-hidden="true"></span>SenseVoice-Small 转写 · YAMNet 检测笑声</p>
       <h1>视频转写</h1>
-      <p>粘贴 B 站视频地址，即可提取音频、生成台词和笑声时间段。</p>
+      <p>查看公开示例，或在本机转写自己的 B 站视频。</p>
+    </section>
+    <section id="public-demo" class="workspace" aria-labelledby="demo-title">
+      <div class="workspace-heading">
+        <div>
+          <h2 id="demo-title">公开演示</h2>
+          <p>《全世界笑点下降1000倍而我不变》 · 8 分 41 秒</p>
+        </div>
+        <a class="quiet" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/" target="_blank" rel="noopener noreferrer">打开 B 站原片</a>
+      </div>
+      <h3>笑声与台词对照</h3>
+      <p class="studio-hint">模型检出 7 段，合计约 14.6 秒。点击时间可前往原片对应位置。台词为该时间段内的自动转写。</p>
+      <ol class="time-list laughter-list demo-list">
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=206" target="_blank" rel="noopener noreferrer">03:26.66 – 03:30.04</a><p>我收回刚刚的</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=272" target="_blank" rel="noopener noreferrer">04:32.18 – 04:35.08</a><p>出</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=281" target="_blank" rel="noopener noreferrer">04:41.54 – 04:43.09</a><p>他不会是连笑</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=283" target="_blank" rel="noopener noreferrer">04:43.22 – 04:45.16</a><p>都被听懂，是人弱智</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=311" target="_blank" rel="noopener noreferrer">05:11.78 – 05:13.36</a><p class="no-transcript">这段没有识别出台词</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=325" target="_blank" rel="noopener noreferrer">05:25.58 – 05:27.28</a><p>信息扔掉快。</p></li>
+        <li><a class="clip-play laugh-time" href="https://www.bilibili.com/video/BV1K3Gz6pEoo/?t=479" target="_blank" rel="noopener noreferrer">07:59.06 – 08:00.64</a><p>还是把他</p></li>
+      </ol>
     </section>
     <section id="setup" class="workspace" hidden aria-labelledby="setup-title">
       <h2 id="setup-title">打开本地转写工作台</h2>
-      <p>推理由你电脑上的工作台处理。下载源码后双击 <code>启动视频转写.cmd</code>，然后在打开的网页里粘贴 B 站链接。</p>
+      <p>转写其他视频时，下载工作台并双击 <code>启动视频转写.cmd</code>，然后在打开的网页里粘贴 B 站链接。</p>
       <div class="studio-actions">
         <a class="primary" href="http://127.0.0.1:8765/studio.html">连接已启动的工作台</a>
         <a class="quiet" href="https://github.com/altchen2008/xiangsheng-listening-lab/archive/refs/heads/main.zip">下载工作台</a>
@@ -67,6 +87,6 @@
     </section>
     <noscript>请启用 JavaScript 以提交链接和下载字幕。</noscript>
   </main>
-  <script type="module" src="./studio.js?v=2"></script>
+  <script type="module" src="./studio.js?v=3"></script>
 </body>
 </html>

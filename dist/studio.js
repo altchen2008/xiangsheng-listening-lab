@@ -154,6 +154,7 @@ byId("download-srt").addEventListener("click", () => {
 try {
   const capability = await api("/api/status");
   if (!capability.studio) throw new Error("转写工作台未连接。");
+  if (location.hash !== "#public-demo") byId("public-demo").hidden = true;
   byId("input-panel").hidden = false;
   if (!capability.laughterTranscript) status.textContent = "请重启本机工作台以启用笑声与台词对照。";
 } catch {
