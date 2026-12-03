@@ -1,0 +1,99 @@
+.studio-intro {
+  margin-top: 26px;
+  border-radius: 12px;
+  padding: clamp(25px, 5vw, 54px);
+  background: #282724;
+  color: #f9eada;
+}
+
+.studio-intro h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  margin: .55rem 0;
+}
+
+.studio-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.studio-form label {
+  font-weight: 700;
+}
+
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-actions input {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.studio-actions input[type=text] {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.studio-actions a {
+  text-decoration: none;
+}
+
+#setup .studio-actions {
+  margin-top: 16px;
+}
+
+#setup p, .studio-hint {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.studio-status {
+  margin: 16px 0;
+}
+
+.studio-status progress, #studio-audio {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--red);
+}
+
+.studio-results {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  margin-top: 22px;
+}
+
+.time-list {
+  list-style: none;
+  padding: 0;
+}
+
+.time-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.time-list p {
+  margin-top: 6px;
+  line-height: 1.7;
+}
+
+.time-list button {
+  font-family: var(--mono);
+}
+
+@media (max-width: 720px) {
+  .studio-results {
+    grid-template-columns: 1fr;
+  }
+}

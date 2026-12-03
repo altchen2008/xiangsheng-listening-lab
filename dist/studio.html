@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="粘贴 B 站链接，自动转写台词、检测笑声并导出字幕。">
+  <title>视频转写 · 听觉实验室</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <header class="topbar"><div class="wrap bar-content">
+    <a class="brand" href="./" aria-label="听觉实验室首页"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>听觉实验室</a>
+    <nav aria-label="主导航"><a href="./">听力挑战</a><a href="./studio.html" aria-current="page">视频转写</a></nav>
+  </div></header>
+  <main class="wrap studio">
+    <section class="studio-intro">
+      <p class="kicker"><span class="line" aria-hidden="true"></span>SenseVoice-Small 转写 · YAMNet 检测笑声</p>
+      <h1>视频转写</h1>
+      <p>粘贴 B 站视频地址，即可提取音频、生成台词和笑声时间段。</p>
+    </section>
+    <section id="setup" class="workspace" hidden aria-labelledby="setup-title">
+      <h2 id="setup-title">打开本地转写工作台</h2>
+      <p>推理由你电脑上的工作台处理。下载源码后双击 <code>启动视频转写.cmd</code>，然后在打开的网页里粘贴 B 站链接。</p>
+      <div class="studio-actions">
+        <a class="primary" href="http://127.0.0.1:8765/studio.html">连接已启动的工作台</a>
+        <a class="quiet" href="https://github.com/altchen2008/xiangsheng-listening-lab/archive/refs/heads/main.zip">下载工作台</a>
+      </div>
+    </section>
+    <section id="input-panel" class="workspace" aria-labelledby="input-title" hidden>
+      <h2 id="input-title">选择来源</h2>
+      <form id="video-form" class="studio-form">
+        <label for="video-url">B 站公开视频地址</label>
+        <div class="studio-actions">
+          <input id="video-url" name="video-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="https://www.bilibili.com/video/BV…">
+          <button class="primary" type="submit">开始转写</button>
+        </div>
+        <p class="studio-hint">支持 BV 播放页、分 P 链接和 b23.tv 短链接，最长 15 分钟。</p>
+      </form>
+      <form id="file-form" class="studio-form" aria-label="上传本地文件">
+        <label for="media-file">或者选择音频／视频文件</label>
+        <div class="studio-actions">
+          <input id="media-file" type="file" accept="audio/*,video/*,.m4a,.mp4,.wav,.mp3,.flac,.mkv" required>
+          <button class="quiet" type="submit">转写文件</button>
+        </div>
+        <p class="studio-hint">最大 80 MB。首次运行会下载模型。</p>
+      </form>
+    </section>
+    <section class="studio-status" aria-label="处理进度">
+      <p id="studio-message" role="status" aria-live="polite"></p>
+      <progress id="studio-progress" max="100" aria-label="转写进度" hidden></progress>
+    </section>
+    <section id="output-panel" class="workspace" aria-labelledby="output-title" hidden>
+      <div class="workspace-heading">
+        <div><h2 id="output-title"></h2><a id="source-link" target="_blank" rel="noopener" hidden>打开原视频</a></div>
+        <div class="studio-actions"><button type="button" class="quiet" id="download-text">下载 TXT</button><button type="button" class="quiet" id="download-srt">下载 SRT</button></div>
+      </div>
+      <audio id="studio-audio" controls preload="metadata"></audio>
+      <div class="studio-results">
+        <section><h3>带时间的转写</h3><ol id="transcript" class="time-list"></ol></section>
+        <section><h3>检测到的笑声</h3><ol id="laughter" class="time-list"></ol></section>
+      </div>
+    </section>
+    <noscript>请启用 JavaScript 以提交链接和下载字幕。</noscript>
+  </main>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

@@ -37,6 +37,10 @@ try {
     assert.equal(await page.locator('#marks-count').innerText(), '0');
     assert.equal(await page.locator('#review').isVisible(), false);
     assert.deepEqual(faults, []);
+    await page.getByRole('link', { name: '视频转写' }).click();
+    await page.getByRole('heading', { name: '打开本地转写工作台' }).waitFor();
+    assert.equal(await page.getByRole('link', { name: '连接已启动的工作台' }).getAttribute('href'),
+      'http://127.0.0.1:8765/studio.html');
     await page.close();
     console.log('Passed real browser flow at width ' + viewport.width);
   }

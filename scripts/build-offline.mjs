@@ -72,6 +72,7 @@ offline = replaceRequired(offline, 'src="./audio/challenge.wav"', 'src="data:aud
 offline = replaceRequired(offline, '<script type="module" src="./app.js"></script>',
   '<script type="application/json" id="waveform-data">' + safeJson(envelope) + '</script>\n<script>\n(() => {\n' + code + '\n})();\n</script>');
 offline = replaceRequired(offline, '<script type="module" src="./wave.js"></script>', "");
+offline = offline.replace(/<a\s+href="\.\/studio\.html"\s+data-online-only>[^<]*<\/a>/, "");
 offline = offline.replace('class="brand" href="./"', 'class="brand" href="#challenge"');
 
 // Blob URLs open from a file:// page even in browsers that block a top-level data: navigation.

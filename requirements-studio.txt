@@ -1,0 +1,5 @@
+ai-edge-litert==2.4.1
+imageio-ffmpeg==0.8.2
+numpy>=1.26,<3
+sherpa-onnx==1.12.40
+yt-dlp==2026.11.23

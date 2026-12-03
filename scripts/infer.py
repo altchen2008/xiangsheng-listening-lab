@@ -56,8 +56,8 @@ def check_model(directory, download):
             temporary.unlink(missing_ok=True)
 
 
-def predict(directory, reference, audio):
-    recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(
+def create_recognizer(directory):
+    return sherpa_onnx.OfflineRecognizer.from_sense_voice(
         model=str(directory / "model.int8.onnx"),
         tokens=str(directory / "tokens.txt"),
         num_threads=2,
@@ -66,6 +66,17 @@ def predict(directory, reference, audio):
         provider="cpu",
         debug=False,
     )
+
+
+def recognize(recognizer, samples, rate):
+    stream = recognizer.create_stream()
+    stream.accept_waveform(rate, samples)
+    recognizer.decode_stream(stream)
+    return stream.result
+
+
+def predict(directory, reference, audio):
+    recognizer = create_recognizer(directory)
     rows = []
     with wave.open(str(audio), "rb") as recording:
         if recording.getnchannels() != 1 or recording.getsampwidth() != 2:
@@ -80,10 +91,7 @@ def predict(directory, reference, audio):
             recording.setpos(start)
             frames = recording.readframes(min(total, end) - start)
             signal = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
-            stream = recognizer.create_stream()
-            stream.accept_waveform(rate, signal)
-            recognizer.decode_stream(stream)
-            result = stream.result
+            result = recognize(recognizer, signal, rate)
             rows.append({
                 "id": str(segment["id"]),
                 "text": result.text,

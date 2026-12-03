@@ -6,6 +6,16 @@
 
 从仓库根目录运行 `python -m http.server 8000 --directory dist`，在浏览器打开 `http://localhost:8000/`。运行 `node --test` 和 `node scripts/verify.mjs` 可检查交互、评分及音频与推理记录的一致性。GitHub Pages 的发布源设为 GitHub Actions，主分支提交通过检查后发布 `dist/`。
 
+## 转写自己的视频
+
+Windows 上解压完整源码后，双击「启动视频转写.cmd」。首次运行会安装 Python 依赖，首次提交会下载约 240 MB 的模型。启动器可使用电脑已安装的 64 位 Python 3.12，或 Codex 自带的 Python。浏览器打开转写页后，粘贴 B 站公开视频链接，或者选择本地音频／视频文件。
+
+处理完成后可按时间回听台词和检测到的笑声，并下载 TXT 或 SRT。SRT 采用约 10 秒的识别片段边界，适合粗对齐。YAMNet 阈值沿用原示范的标定，其他视频上的笑声结果请按时间回听核对。
+
+输入最长 15 分钟。本地文件最大 80 MB。B 站入口以匿名方式读取普通投稿视频的可访问音轨，音轨暂存在运行电脑上，任务结果最多保留一小时。GitHub Pages 发布静态入口与原听力挑战，动态转写由本机 `127.0.0.1:8765` 的工作台执行。
+
+其他系统可以安装 `requirements-studio.txt` 后运行 `python scripts/studio.py --open`，首次运行选择已联网的环境。
+
 ## 实验材料
 
 - 原创对白由 Windows 普通话语音康康、慧慧合成。音轨及分段台词见 `dist/audio/challenge.wav` 与 `dist/reference.json`。观众笑声由 Soundeffects4You 以 CC0 发布。[原始录音](https://freesound.org/people/Soundeffects4You/sounds/231258/)
